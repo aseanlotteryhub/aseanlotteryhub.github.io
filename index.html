@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASEAN Lottery Hub v1.1 — Random Number & Insights</title>
+  <title>ASEAN Lottery Hub v1.2 — Random Number & Insights</title>
   <style>
     :root {
       --bg: #faf9f6;
@@ -24,6 +24,64 @@
       background: radial-gradient(circle at top, #fffdf8 0%, var(--bg) 65%);
       color: var(--ink);
       min-height: 100vh;
+      top: 0 !important; /* กัน Google Translate ดันหน้าเว็บลง */
+    }
+
+    /* v1.2: ซ่อนแถบแบนเนอร์บนสุดของ Google Translate และปรับแต่งปุ่มให้เข้าธีมขาว-ทอง */
+    .goog-te-banner-frame.skiptranslate,
+    iframe.goog-te-banner-frame,
+    .VIpgJd-ZVi9od-ORHb-OEVmcd {
+      display: none !important;
+    }
+
+    .translate-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      margin-top: 12px;
+      box-shadow: 0 4px 12px rgba(30, 29, 26, 0.04);
+    }
+
+    .translate-icon {
+      font-size: 14px;
+    }
+
+    #google_translate_element {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .goog-te-gadget {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+      font-size: 0 !important; /* ซ่อนข้อความ Powered by ที่เกินมา */
+      color: transparent !important;
+    }
+
+    .goog-te-gadget > span {
+      display: none !important;
+    }
+
+    .goog-te-combo {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      color: #7a5810 !important;
+      background: var(--gold-soft) !important;
+      border: 1px solid #e4cf97 !important;
+      border-radius: 999px !important;
+      padding: 5px 12px !important;
+      margin: 0 !important;
+      outline: none !important;
+      cursor: pointer;
+    }
+
+    .goog-te-combo:focus {
+      border-color: var(--gold) !important;
+      box-shadow: 0 0 0 2px rgba(198, 156, 58, 0.18);
     }
 
     .container {
@@ -318,24 +376,30 @@
 <body>
   <div class="container">
     <header>
-      <span class="badge">ENTERTAINMENT & SIMULATION · v1.1</span>
-      <h1>ASEAN Lottery Hub</h1>
+      <span class="badge notranslate">ENTERTAINMENT &amp; SIMULATION · v1.2</span>
+      <h1 class="notranslate">ASEAN Lottery Hub</h1>
       <p class="subtitle">ระบบสุ่มเลขจำลอง 8 รูปแบบอาเซียน พร้อมสีมงคลและประวัติการสุ่ม</p>
+
+      <!-- v1.2: ปุ่มเลือกภาษา Google Translate ธีมขาว-ทอง -->
+      <div class="translate-wrap notranslate" aria-label="เลือกภาษา">
+        <span class="translate-icon">🌐</span>
+        <div id="google_translate_element"></div>
+      </div>
     </header>
 
-    <!-- v1.1: ปฏิทิน D:M:Y (ค.ศ.), นาฬิกา H:M:S และผู้เข้าชม -->
+    <!-- v1.1: ปฏิทิน D:M:Y (ค.ศ.), นาฬิกา H:M:S และผู้เข้าชม (ล็อกตัวเลขไม่ให้แปลเพี้ยน) -->
     <section class="live-bar" aria-label="ข้อมูลเวลาและผู้เข้าชม">
       <div class="live-pill">
         <span class="live-label">ปฏิทิน (ค.ศ.)</span>
-        <span class="live-value" id="liveDate">00:00:0000</span>
+        <span class="live-value notranslate" id="liveDate">00:00:0000</span>
       </div>
       <div class="live-pill">
         <span class="live-label">นาฬิกา</span>
-        <span class="live-value" id="liveClock">00:00:00</span>
+        <span class="live-value notranslate" id="liveClock">00:00:00</span>
       </div>
       <div class="live-pill">
         <span class="live-label">ผู้เข้าชม:</span>
-        <span class="live-value" id="visitorViews">0 views</span>
+        <span class="live-value notranslate" id="visitorViews">0 views</span>
       </div>
     </section>
 
@@ -350,7 +414,8 @@
         <select id="formatSelect" aria-label="เลือกรูปแบบหวย"></select>
       </div>
 
-      <div class="stage" id="ballStage"></div>
+      <!-- ล็อกลูกบอล 3D ไม่ให้ Google Translate แปลตัวเลขหรืออักษรพม่า -->
+      <div class="stage notranslate" id="ballStage"></div>
 
       <div class="controls">
         <button class="action btn-primary" id="drawBtn">สุ่มตัวเลข (3D Ball)</button>
@@ -361,7 +426,7 @@
 
     <div class="grid-2">
       <section class="card">
-        <strong>Lucky Color & Format Notes</strong>
+        <strong>Lucky Color &amp; Format Notes</strong>
         <div class="insight-box">
           <span class="color-dot" id="colorDot"></span>
           <div>
@@ -377,7 +442,7 @@
       </section>
     </div>
 
-    <div class="version-footer">Version 1.1 · Static GitHub Pages Build</div>
+    <div class="version-footer notranslate">Version 1.2 · Static GitHub Pages Build</div>
   </div>
 
   <div class="toast" id="toast">คัดลอกแล้ว</div>
@@ -600,7 +665,7 @@
 
     function renderBalls(items, spinning = false) {
       stageEl.innerHTML = items
-        .map(it => `<div class="ball ${it.special ? "special" : ""} ${spinning ? "spin" : ""}">${it.label}</div>`)
+        .map(it => `<div class="ball notranslate ${it.special ? "special" : ""} ${spinning ? "spin" : ""}">${it.label}</div>`)
         .join("");
     }
 
@@ -636,8 +701,8 @@
       historyEl.innerHTML = history
         .map(h => `
           <li class="history-item">
-            <div><strong>${h.country}</strong><br><span>${h.text}</span></div>
-            <span class="muted">${h.time}</span>
+            <div><strong>${h.country}</strong><br><span class="notranslate">${h.text}</span></div>
+            <span class="muted notranslate">${h.time}</span>
           </li>
         `)
         .join("");
@@ -680,6 +745,19 @@
     syncCountryUI();
     renderHistory();
     generateNumbers(false);
+
+    // Version 1.2: ตั้งค่า Google Translate Widget (รองรับ 8 ภาษาอาเซียน + อังกฤษ)
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        {
+          pageLanguage: "th",
+          includedLanguages: "th,en,lo,vi,ms,km,tl,my",
+          autoDisplay: false
+        },
+        "google_translate_element"
+      );
+    }
   </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
