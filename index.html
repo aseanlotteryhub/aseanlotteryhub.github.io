@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASEAN Lottery Hub v1.2 — Random Number & Insights</title>
+  <title>ASEAN Lottery Hub v1.3 — Result Board & 3D Simulator</title>
   <style>
     :root {
       --bg: #faf9f6;
@@ -14,6 +14,8 @@
       --gold-soft: #f4ebd2;
       --border: #e7e1d3;
       --shadow: 0 12px 30px rgba(30, 29, 26, 0.06);
+      --green: #15803d;
+      --red: #b93838;
     }
 
     * { box-sizing: border-box; }
@@ -24,7 +26,7 @@
       background: radial-gradient(circle at top, #fffdf8 0%, var(--bg) 65%);
       color: var(--ink);
       min-height: 100vh;
-      top: 0 !important; /* กัน Google Translate ดันหน้าเว็บลง */
+      top: 0 !important;
     }
 
     /* v1.2: ซ่อนแถบแบนเนอร์บนสุดของ Google Translate และปรับแต่งปุ่มให้เข้าธีมขาว-ทอง */
@@ -46,27 +48,13 @@
       box-shadow: 0 4px 12px rgba(30, 29, 26, 0.04);
     }
 
-    .translate-icon {
-      font-size: 14px;
-    }
-
-    #google_translate_element {
-      display: inline-flex;
-      align-items: center;
-    }
-
     .goog-te-gadget {
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
-      font-size: 0 !important; /* ซ่อนข้อความ Powered by ที่เกินมา */
+      font-size: 0 !important;
       color: transparent !important;
     }
-
-    .goog-te-gadget > span {
-      display: none !important;
-    }
-
+    .goog-te-gadget > span { display: none !important; }
     .goog-te-combo {
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+      font-family: inherit !important;
       font-size: 13px !important;
       font-weight: 600 !important;
       color: #7a5810 !important;
@@ -77,11 +65,6 @@
       margin: 0 !important;
       outline: none !important;
       cursor: pointer;
-    }
-
-    .goog-te-combo:focus {
-      border-color: var(--gold) !important;
-      box-shadow: 0 0 0 2px rgba(198, 156, 58, 0.18);
     }
 
     .container {
@@ -120,7 +103,7 @@
       font-size: 14px;
     }
 
-    /* v1.1: Live Calendar, Clock & Views Bar */
+    /* v1.1: Live Calendar, Clock & Views Bar (ประตูใหญ่) */
     .live-bar {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -141,11 +124,7 @@
       font-size: 13px;
     }
 
-    .live-label {
-      color: var(--muted);
-      font-weight: 600;
-    }
-
+    .live-label { color: var(--muted); font-weight: 600; }
     .live-value {
       font-weight: 800;
       color: #7a5810;
@@ -153,18 +132,21 @@
       letter-spacing: 0.02em;
     }
 
+    /* v1.3: แท็บประเทศพร้อมป้ายนับคลิก +1 ด้านบน */
     .country-tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
       gap: 10px;
       margin-bottom: 20px;
+      padding-top: 8px;
     }
 
     .tab-btn {
+      position: relative;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 10px;
+      padding: 14px 8px 10px;
       cursor: pointer;
       transition: all 0.2s ease;
       display: flex;
@@ -187,6 +169,21 @@
       font-weight: 700;
     }
 
+    .click-badge {
+      position: absolute;
+      top: -9px;
+      right: 8px;
+      background: linear-gradient(135deg, #d6ad49 0%, #b38724 100%);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(179, 135, 36, 0.35);
+      border: 1px solid #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
     .flag { font-size: 20px; }
     .tab-name { font-size: 13px; }
 
@@ -199,6 +196,154 @@
       margin-bottom: 18px;
     }
 
+    /* v1.3: Result Board */
+    .result-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .result-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-soft);
+      color: #7a5810;
+      border: 1px solid #e4cf97;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prize-row {
+      padding: 16px 12px;
+      border-radius: 16px;
+      background: #fcfbf7;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .prize-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .prize-balls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .prize-group-item {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #dccb9d;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #5b4109;
+      margin: 0 6px;
+    }
+
+    .ball {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: #2b2109;
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f4dc95 45%, #c69c3a 100%);
+      box-shadow:
+        inset -4px -5px 10px rgba(110, 77, 10, 0.22),
+        0 8px 16px rgba(198, 156, 58, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      user-select: none;
+    }
+
+    .ball.lg {
+      width: 66px;
+      height: 66px;
+      font-size: 22px;
+    }
+
+    .ball.special {
+      background: radial-gradient(circle at 30% 25%, #fff5f5 0%, #f6b8b8 48%, #b93838 100%);
+      color: #fff;
+      box-shadow:
+        inset -4px -5px 10px rgba(90, 15, 15, 0.3),
+        0 8px 16px rgba(185, 56, 56, 0.22);
+    }
+
+    .ball.spin {
+      animation: bounceBall 0.45s ease-in-out infinite alternate;
+    }
+
+    @keyframes bounceBall {
+      from { transform: translateY(0) scale(0.96) rotate(-6deg); }
+      to   { transform: translateY(-14px) scale(1.04) rotate(6deg); }
+    }
+
+    /* Quick Check */
+    .quick-check-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed #dccb9d;
+    }
+
+    .quick-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .check-result {
+      width: 100%;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .source-note {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    .source-note a {
+      color: #8b6714;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
     .mode-bar {
       display: flex;
       flex-wrap: wrap;
@@ -208,16 +353,8 @@
       margin-bottom: 18px;
     }
 
-    .mode-title h2 {
-      margin: 0;
-      font-size: 20px;
-    }
-
-    .mode-title p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
+    .mode-title h2, .result-title h2 { margin: 0; font-size: 20px; }
+    .mode-title p, .result-title p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
 
     select, button.action {
       border-radius: 12px;
@@ -234,51 +371,17 @@
     }
 
     .stage {
-      min-height: 150px;
+      min-height: 140px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 14px;
-      padding: 24px 12px;
+      gap: 12px;
+      padding: 22px 12px;
       border-radius: 18px;
       background: linear-gradient(180deg, #fcfbf7 0%, #f5f1e6 100%);
       border: 1px dashed #dccb9d;
       margin-bottom: 18px;
-    }
-
-    .ball {
-      width: 66px;
-      height: 66px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 20px;
-      color: #2b2109;
-      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f4dc95 45%, #c69c3a 100%);
-      box-shadow:
-        inset -5px -6px 12px rgba(110, 77, 10, 0.25),
-        0 10px 18px rgba(198, 156, 58, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      user-select: none;
-    }
-
-    .ball.special {
-      background: radial-gradient(circle at 30% 25%, #fff5f5 0%, #f6b8b8 48%, #b93838 100%);
-      color: #fff;
-      box-shadow:
-        inset -5px -6px 12px rgba(90, 15, 15, 0.32),
-        0 10px 18px rgba(185, 56, 56, 0.25);
-    }
-
-    .ball.spin {
-      animation: bounceBall 0.45s ease-in-out infinite alternate;
-    }
-
-    @keyframes bounceBall {
-      from { transform: translateY(0) scale(0.96) rotate(-6deg); }
-      to   { transform: translateY(-14px) scale(1.04) rotate(6deg); }
     }
 
     .controls {
@@ -356,6 +459,7 @@
       color: var(--muted);
       font-size: 12px;
     }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -376,18 +480,18 @@
 <body>
   <div class="container">
     <header>
-      <span class="badge notranslate">ENTERTAINMENT &amp; SIMULATION · v1.2</span>
+      <span class="badge notranslate">ENTERTAINMENT &amp; REFERENCE · v1.3</span>
       <h1 class="notranslate">ASEAN Lottery Hub</h1>
-      <p class="subtitle">ระบบสุ่มเลขจำลอง 8 รูปแบบอาเซียน พร้อมสีมงคลและประวัติการสุ่ม</p>
+      <p class="subtitle">ตรวจผลอ้างอิง 8 ประเทศอาเซียน พร้อมระบบสุ่ม 3D และสถิติความนิยม</p>
 
-      <!-- v1.2: ปุ่มเลือกภาษา Google Translate ธีมขาว-ทอง -->
+      <!-- v1.2: Google Translate Widget -->
       <div class="translate-wrap notranslate" aria-label="เลือกภาษา">
-        <span class="translate-icon">🌐</span>
+        <span>🌐</span>
         <div id="google_translate_element"></div>
       </div>
     </header>
 
-    <!-- v1.1: ปฏิทิน D:M:Y (ค.ศ.), นาฬิกา H:M:S และผู้เข้าชม (ล็อกตัวเลขไม่ให้แปลเพี้ยน) -->
+    <!-- v1.1: ปฏิทิน D:M:Y (ค.ศ.), นาฬิกา H:M:S และผู้เข้าชม (ประตูใหญ่) -->
     <section class="live-bar" aria-label="ข้อมูลเวลาและผู้เข้าชม">
       <div class="live-pill">
         <span class="live-label">ปฏิทิน (ค.ศ.)</span>
@@ -398,23 +502,49 @@
         <span class="live-value notranslate" id="liveClock">00:00:00</span>
       </div>
       <div class="live-pill">
-        <span class="live-label">ผู้เข้าชม:</span>
+        <span class="live-label">ผู้เข้าชม (ประตูใหญ่):</span>
         <span class="live-value notranslate" id="visitorViews">0 views</span>
       </div>
     </section>
 
-    <nav class="country-tabs" id="countryTabs"></nav>
+    <!-- ขั้นที่ 1: คลิกประเทศ (มีป้าย +1, +2... ด้านบน) -->
+    <nav class="country-tabs" id="countryTabs" aria-label="เลือกประเทศ"></nav>
 
-    <section class="card">
+    <!-- ขั้นที่ 2–3: กระดานผลรางวัล (วันที่ D:M:Y -> วงกลมรางวัลที่ 1 -> เลขท้าย 2 ตัว) -->
+    <section class="card" id="resultBoard">
+      <div class="result-header">
+        <div class="result-title">
+          <h2 id="boardTitle">-</h2>
+          <p id="boardStatus">-</p>
+        </div>
+        <div class="result-date-pill notranslate" id="boardDate">D:M:Y</div>
+      </div>
+
+      <div id="prizesContainer"></div>
+
+      <!-- ตรวจเลขด่วน -->
+      <div class="quick-check-box">
+        <input type="text" id="quickCheckInput" class="quick-input notranslate" placeholder="กรอกตัวเลขเพื่อตรวจด่วน..." maxlength="8" />
+        <button class="action btn-secondary" id="quickCheckBtn">ตรวจเลข</button>
+        <div class="check-result" id="quickCheckResult"></div>
+      </div>
+
+      <div class="source-note">
+        <span>*ข้อมูลเพื่อความสะดวกในการอ้างอิง โปรดตรวจสอบซ้ำกับหน่วยงานทางการ</span>
+        <a id="sourceLink" href="#" target="_blank" rel="noopener noreferrer">แหล่งอ้างอิงทางการ ↗</a>
+      </div>
+    </section>
+
+    <!-- ขั้นที่ 4: ปุ่มสุ่มตัวเลข 3D ด้านล่าง -->
+    <section class="card" id="simulatorSection">
       <div class="mode-bar">
         <div class="mode-title">
-          <h2 id="countryTitle">-</h2>
+          <h2>สุ่มตัวเลขจำลอง (3D Ball)</h2>
           <p id="countryDesc">-</p>
         </div>
         <select id="formatSelect" aria-label="เลือกรูปแบบหวย"></select>
       </div>
 
-      <!-- ล็อกลูกบอล 3D ไม่ให้ Google Translate แปลตัวเลขหรืออักษรพม่า -->
       <div class="stage notranslate" id="ballStage"></div>
 
       <div class="controls">
@@ -442,13 +572,12 @@
       </section>
     </div>
 
-    <div class="version-footer notranslate">Version 1.2 · Static GitHub Pages Build</div>
+    <div class="version-footer notranslate">Version 1.3 · Static GitHub Pages Build</div>
   </div>
 
   <div class="toast" id="toast">คัดลอกแล้ว</div>
 
   <script>
-    // Version 1.0: โครงสร้างประเทศและรูปแบบหวยเดิม
     const COUNTRIES = {
       th: {
         name: "ไทย",
@@ -542,6 +671,27 @@
 
     const MM_PREFIXES = ["က", "ခ", "ဂ", "ဃ", "င", "စ", "ဆ", "ဇ", "ည", "တ", "ထ", "ဒ", "န", "ပ", "ဖ", "ဗ", "မ", "ယ", "ရ", "လ", "ဝ", "သ", "ဟ", "အ"];
 
+    // Fallback กรณีเปิดไฟล์ตรงๆ ไม่ผ่าน HTTP หรือโหลด JSON ไม่ทัน
+    const FALLBACK_RESULTS = {
+      th: {
+        drawDate: "16:12:2026",
+        status: "ข้อมูลตัวอย่าง (Fallback)",
+        sourceUrl: "https://www.glo.or.th/",
+        sourceName: "GLO",
+        prizes: [
+          { label: "รางวัลที่ 1", type: "balls", values: ["1", "2", "3", "4", "5", "6"] },
+          { label: "เลขหน้า 3 ตัว", type: "group", values: ["101", "202"] },
+          { label: "เลขท้าย 3 ตัว", type: "group", values: ["303", "404"] },
+          { label: "เลขท้าย 2 ตัว", type: "balls", values: ["8", "9"], highlight: true }
+        ]
+      }
+    };
+
+    const VIEWS_KEY = "asean_lottery_views_v1_1";
+    const COUNTRY_CLICKS_KEY = "asean_lottery_country_clicks_v1_3";
+
+    let resultsData = FALLBACK_RESULTS;
+    let countryClicks = JSON.parse(localStorage.getItem(COUNTRY_CLICKS_KEY) || "{}");
     let currentCountry = "th";
     let currentResult = [];
     let history = JSON.parse(localStorage.getItem("asean_lottery_history") || "[]");
@@ -549,7 +699,6 @@
     const tabsEl = document.getElementById("countryTabs");
     const formatSelect = document.getElementById("formatSelect");
     const stageEl = document.getElementById("ballStage");
-    const titleEl = document.getElementById("countryTitle");
     const descEl = document.getElementById("countryDesc");
     const dotEl = document.getElementById("colorDot");
     const colorTextEl = document.getElementById("luckyColorText");
@@ -557,56 +706,154 @@
     const historyEl = document.getElementById("historyList");
     const toastEl = document.getElementById("toast");
 
-    // Version 1.1: ปฏิทิน D:M:Y (ค.ศ.) + นาฬิกา H:M:S แบบ real-time
+    // v1.1: ปฏิทินและนาฬิกา
     function updateLiveDateTime() {
       const now = new Date();
-      const day = String(now.getDate()).padStart(2, "0");
-      const month = String(now.getMonth() + 1).padStart(2, "0");
-      const year = String(now.getFullYear()); // ค.ศ.
+      const d = String(now.getDate()).padStart(2, "0");
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const y = String(now.getFullYear());
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const ss = String(now.getSeconds()).padStart(2, "0");
 
-      const hours = String(now.getHours()).padStart(2, "0");
-      const minutes = String(now.getMinutes()).padStart(2, "0");
-      const seconds = String(now.getSeconds()).padStart(2, "0");
-
-      document.getElementById("liveDate").textContent = `${day}:${month}:${year}`;
-      document.getElementById("liveClock").textContent = `${hours}:${minutes}:${seconds}`;
+      document.getElementById("liveDate").textContent = `${d}:${m}:${y}`;
+      document.getElementById("liveClock").textContent = `${hh}:${mm}:${ss}`;
     }
 
-    // Version 1.1: นับจำนวนผู้เข้าชมแบบสะสมบนเบราว์เซอร์ (Static hosting safe)
+    // v1.1: นับผู้เข้าชมประตูใหญ่ (เก็บสะสมในเบราว์เซอร์)
     function initVisitorViews() {
-      const key = "asean_lottery_views_v1_1";
-      const currentViews = Number(localStorage.getItem(key) || "0") + 1;
-      localStorage.setItem(key, String(currentViews));
+      const currentViews = Number(localStorage.getItem(VIEWS_KEY) || "0") + 1;
+      localStorage.setItem(VIEWS_KEY, String(currentViews));
       document.getElementById("visitorViews").textContent = `${currentViews.toLocaleString()} views`;
+    }
+
+    // v1.3: นับคลิกแยกแต่ละประเทศ (+1 เพิ่มขึ้นเรื่อยๆ)
+    function incrementCountryClick(code) {
+      countryClicks[code] = (countryClicks[code] || 0) + 1;
+      localStorage.setItem(COUNTRY_CLICKS_KEY, JSON.stringify(countryClicks));
+    }
+
+    // v1.3: โหลดข้อมูลผลรางวัลจาก data/results.json
+    async function loadResultsJSON() {
+      try {
+        const res = await fetch("./data/results.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("JSON not found");
+        resultsData = await res.json();
+      } catch (e) {
+        resultsData = FALLBACK_RESULTS;
+      }
+      renderResultBoard();
     }
 
     function renderTabs() {
       tabsEl.innerHTML = "";
       Object.entries(COUNTRIES).forEach(([key, data]) => {
+        const clicks = countryClicks[key] || 0;
         const btn = document.createElement("button");
         btn.className = `tab-btn ${key === currentCountry ? "active" : ""}`;
-        btn.innerHTML = `<span class="flag">${data.flag}</span><span class="tab-name">${data.name}</span>`;
+        btn.innerHTML = `
+          <span class="click-badge notranslate">+${clicks}</span>
+          <span class="flag">${data.flag}</span>
+          <span class="tab-name">${data.name}</span>
+        `;
         btn.onclick = () => {
           currentCountry = key;
+          incrementCountryClick(key);
           renderTabs();
           syncCountryUI();
+          renderResultBoard();
           generateNumbers(false);
         };
         tabsEl.appendChild(btn);
       });
     }
 
+    function renderResultBoard() {
+      const c = COUNTRIES[currentCountry];
+      const info = resultsData[currentCountry];
+      document.getElementById("boardTitle").textContent = `${c.flag} ผลรางวัลอ้างอิง — ${c.name}`;
+      document.getElementById("quickCheckResult").textContent = "";
+      document.getElementById("quickCheckInput").value = "";
+
+      const container = document.getElementById("prizesContainer");
+      const linkEl = document.getElementById("sourceLink");
+
+      if (!info) {
+        document.getElementById("boardStatus").textContent = "รออัปเดตข้อมูลใน data/results.json";
+        document.getElementById("boardDate").textContent = "DD:MM:YYYY";
+        container.innerHTML = `<div class="prize-row muted">ยังไม่มีข้อมูลงวดล่าสุดของประเทศนี้</div>`;
+        linkEl.style.display = "none";
+        return;
+      }
+
+      document.getElementById("boardStatus").textContent = info.status || "ข้อมูลอ้างอิง";
+      document.getElementById("boardDate").textContent = `งวดวันที่ ${info.drawDate}`;
+      linkEl.style.display = "inline";
+      linkEl.href = info.sourceUrl || "#";
+      linkEl.textContent = `ตรวจซ้ำที่ ${info.sourceName || "แหล่งทางการ"} ↗`;
+
+      container.innerHTML = info.prizes.map(p => {
+        if (p.type === "balls") {
+          const ballsHtml = p.values
+            .map(v => `<div class="ball ${p.highlight ? "special" : "lg"} notranslate">${v}</div>`)
+            .join("");
+          return `
+            <div class="prize-row">
+              <div class="prize-label">${p.label}</div>
+              <div class="prize-balls">${ballsHtml}</div>
+            </div>`;
+        }
+        const groupsHtml = p.values
+          .map(v => `<span class="prize-group-item notranslate">${v}</span>`)
+          .join("");
+        return `
+          <div class="prize-row">
+            <div class="prize-label">${p.label}</div>
+            <div>${groupsHtml}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function checkQuickNumber() {
+      const val = document.getElementById("quickCheckInput").value.trim();
+      const outEl = document.getElementById("quickCheckResult");
+      if (!val) {
+        outEl.style.color = "var(--muted)";
+        outEl.textContent = "กรุณากรอกตัวเลขก่อนกดตรวจครับ";
+        return;
+      }
+      const info = resultsData[currentCountry];
+      if (!info) {
+        outEl.textContent = "ยังไม่มีข้อมูลให้ตรวจ";
+        return;
+      }
+      const matches = [];
+      info.prizes.forEach(p => {
+        const joined = p.type === "balls" ? p.values.join("").replace("+", "") : "";
+        if (p.type === "balls" && (joined === val || p.values.includes(val) || (val.length >= 2 && joined.endsWith(val)))) {
+          matches.push(p.label);
+        } else if (p.type === "group" && p.values.some(v => v === val || v.endsWith(val))) {
+          matches.push(p.label);
+        }
+      });
+
+      if (matches.length) {
+        outEl.style.color = "var(--green)";
+        outEl.textContent = `ตรงกับ: ${matches.join(", ")} (โปรดตรวจสอบกับแหล่งทางการอีกครั้ง)`;
+      } else {
+        outEl.style.color = "var(--red)";
+        outEl.textContent = `ไม่พบเลข "${val}" ในตารางรางวัลอ้างอิงงวดนี้`;
+      }
+    }
+
     function syncCountryUI() {
       const data = COUNTRIES[currentCountry];
-      titleEl.textContent = `${data.flag} ${data.name}`;
       descEl.textContent = data.desc;
       dotEl.style.background = data.color;
       colorTextEl.textContent = data.colorName;
-
       formatSelect.innerHTML = data.formats
         .map(f => `<option value="${f.id}">${f.label}</option>`)
         .join("");
-
       updateRuleText();
     }
 
@@ -631,16 +878,10 @@
 
     function computeResult(fmt) {
       if (fmt.type === "digits") {
-        return Array.from({ length: fmt.count }, () => ({
-          label: String(Math.floor(Math.random() * 10)),
-          special: false
-        }));
+        return Array.from({ length: fmt.count }, () => ({ label: String(Math.floor(Math.random() * 10)), special: false }));
       }
       if (fmt.type === "pool") {
-        return pickUnique(fmt.pool, fmt.pick).map(n => ({
-          label: String(n).padStart(2, "0"),
-          special: false
-        }));
+        return pickUnique(fmt.pool, fmt.pick).map(n => ({ label: String(n).padStart(2, "0"), special: false }));
       }
       if (fmt.type === "poolSpecial") {
         const nums = pickUnique(fmt.pool, fmt.pick);
@@ -654,10 +895,7 @@
       if (fmt.type === "mmCode") {
         const p1 = MM_PREFIXES[Math.floor(Math.random() * MM_PREFIXES.length)];
         const p2 = MM_PREFIXES[Math.floor(Math.random() * MM_PREFIXES.length)];
-        const digits = Array.from({ length: fmt.count }, () => ({
-          label: String(Math.floor(Math.random() * 10)),
-          special: false
-        }));
+        const digits = Array.from({ length: fmt.count }, () => ({ label: String(Math.floor(Math.random() * 10)), special: false }));
         return [{ label: `${p1}${p2}`, special: true }, ...digits];
       }
       return [];
@@ -672,12 +910,10 @@
     function generateNumbers(saveToHistory = true) {
       const fmt = getCurrentFormat();
       updateRuleText();
-
       renderBalls(computeResult(fmt), true);
       setTimeout(() => {
         currentResult = computeResult(fmt);
         renderBalls(currentResult, false);
-
         if (saveToHistory) {
           const country = COUNTRIES[currentCountry];
           const text = currentResult.map(x => x.label).join(" ");
@@ -715,6 +951,7 @@
     }
 
     document.getElementById("drawBtn").onclick = () => generateNumbers(true);
+    document.getElementById("quickCheckBtn").onclick = checkQuickNumber;
     formatSelect.onchange = () => generateNumbers(false);
 
     document.getElementById("copyBtn").onclick = async () => {
@@ -737,16 +974,18 @@
       showToast("ล้างประวัติแล้ว");
     };
 
+    // เริ่มทำงานครั้งแรก: นับประตูใหญ่ + นับเข้าประเทศเริ่มต้น (ไทย)
     updateLiveDateTime();
     setInterval(updateLiveDateTime, 1000);
     initVisitorViews();
+    incrementCountryClick(currentCountry);
 
     renderTabs();
     syncCountryUI();
     renderHistory();
+    loadResultsJSON();
     generateNumbers(false);
 
-    // Version 1.2: ตั้งค่า Google Translate Widget (รองรับ 8 ภาษาอาเซียน + อังกฤษ)
     function googleTranslateElementInit() {
       new google.translate.TranslateElement(
         {
