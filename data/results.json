@@ -1,0 +1,85 @@
+{
+  "th": {
+    "drawDate": "16:12:2026",
+    "status": "ข้อมูลตัวอย่างอ้างอิง",
+    "sourceUrl": "https://www.glo.or.th/",
+    "sourceName": "สำนักงานสลากกินแบ่งรัฐบาล (GLO)",
+    "prizes": [
+      { "label": "รางวัลที่ 1", "type": "balls", "values": ["1", "2", "3", "4", "5", "6"] },
+      { "label": "เลขหน้า 3 ตัว", "type": "group", "values": ["101", "202"] },
+      { "label": "เลขท้าย 3 ตัว", "type": "group", "values": ["303", "404"] },
+      { "label": "เลขท้าย 2 ตัว", "type": "balls", "values": ["8", "9"], "highlight": true }
+    ]
+  },
+  "la": {
+    "drawDate": "25:12:2026",
+    "status": "ข้อมูลตัวอย่างอ้างอิง",
+    "sourceUrl": "https://laolottery.gov.la/",
+    "sourceName": "หวยพัฒนา (Lao Lottery)",
+    "prizes": [
+      { "label": "รางวัลเลข 6 ตัว", "type": "balls", "values": ["4", "8", "2", "9", "1", "5"] },
+      { "label": "เลข 4 ตัว", "type": "balls", "values": ["2", "9", "1", "5"] },
+      { "label": "เลขท้าย 2 ตัว", "type": "balls", "values": ["1", "5"], "highlight": true }
+    ]
+  },
+  "vn": {
+    "drawDate": "26:12:2026",
+    "status": "ข้อมูลตัวอย่างอ้างอิง",
+    "sourceUrl": "https://vietlott.vn/",
+    "sourceName": "Vietlott (Power 6/55)",
+    "prizes": [
+      { "label": "Power 6/55 (Jackpot 1)", "type": "balls", "values": ["05", "12", "19", "28", "37", "49"] },
+      { "label": "Bonus Ball", "type": "balls", "values": ["+52"], "highlight": true }
+    ]
+  },
+  "my": {
+    "drawDate": "27:12:2026",
+    "status": "ข้อมูลตัวอย่างอ้างอิง",
+    "sourceUrl": "https://www.magnum4d.my/",
+    "sourceName": "Magnum 4D",
+    "prizes": [
+      { "label": "1st Prize (4D)", "type": "balls", "values": ["7", "4", "1", "8"] },
+      { "label": "2nd Prize (4D)", "type": "group", "values": ["3902"] },
+      { "label": "3rd Prize (4D)", "type": "group", "values": ["6514"] }
+    ]
+  },
+  "sg": {
+    "drawDate": "26:12:2026",
+    "status": "ข้อมูลตัวอย่างอ้างอิง",
+    "sourceUrl": "https://www.singaporepools.com.sg/",
+    "sourceName": "Singapore Pools (TOTO)",
+    "prizes": [
+      { "label": "Winning Numbers", "type": "balls", "values": ["04", "11", "23", "30", "41", "48"] },
+      { "label": "Additional Number", "type": "balls", "values": ["+17"], "highlight": true }
+    ]
+  },
+  "kh": {
+    "drawDate": "27:12:2026",
+    "status": "ข้อมูลตัวอย่างอ้างอิง",
+    "sourceUrl": "https://www.granddragonlotto.com/",
+    "sourceName": "Grand Dragon Lotto",
+    "prizes": [
+      { "label": "1st Prize (4D)", "type": "balls", "values": ["5", "0", "8", "3"] },
+      { "label": "Khmer 6D (อ้างอิง)", "type": "group", "values": ["192837"] }
+    ]
+  },
+  "ph": {
+    "drawDate": "27:12:2026",
+    "status": "ข้อมูลตัวอย่างอ้างอิง",
+    "sourceUrl": "https://www.pcso.gov.ph/",
+    "sourceName": "PCSO Lotto (Ultra 6/58)",
+    "prizes": [
+      { "label": "Ultra Lotto 6/58", "type": "balls", "values": ["08", "14", "22", "35", "44", "57"] },
+      { "label": "Swertres 3D", "type": "balls", "values": ["6", "2", "9"], "highlight": true }
+    ]
+  },
+  "mm": {
+    "drawDate": "01:12:2026",
+    "status": "ข้อมูลตัวอย่างอ้างอิง",
+    "sourceUrl": "https://www.ird.gov.mm/",
+    "sourceName": "Aung Bar Lay",
+    "prizes": [
+      { "label": "รางวัลที่ 1 (รหัสอักษร + 6 หลัก)", "type": "balls", "values": ["ကခ", "5", "8", "2", "1", "0", "9"] }
+    ]
+  }
+}
